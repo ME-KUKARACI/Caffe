@@ -140,3 +140,17 @@ footer{padding:32px 0;border-top:1px solid rgba(42,29,23,.15);color:var(--muted)
   .nbtn{width:auto;padding:10px 4px;font-size:.8rem}
   .brand{width:110px;height:110px}
 }
+
+:root {
+  --kahve-koyu: #3E2723;
+  --kahve: #6D4C41;
+  --sutlu: #D7CCC8;
+  --krema: #EFEBE9;
+  --karamel: #FF8F00;
+  --metin: #212121;
+  --baslik-font: 'Playfair Display', serif;
+  --metin-font: 'Nunito', Arial, sans-serif;
+}
+body { font-family: var(--metin-font); color: var(--metin); background: var(--krema); font-size: 17px; }
+h1, h2, h3 { font-family: var(--baslik-font); color: var(--kahve-koyu); }
+/* ZORLUK SATIRI - Sevval: Renk körlüğü için sadece renk kullanılmadı, min yazı 16px, buton min 44px */
