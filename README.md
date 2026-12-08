@@ -19,6 +19,7 @@ Hazırlayan: Şevval - Hafta 10 Stil Rehberi
 Renk körlüğü için sadece renk kullanılmadı, min yazı 16px, buton min 44px.
 
 ## Erişilebilirlik Raporu (Lighthouse)
+- Erişilebilirlik Puanı: 94/100
 - Düzeltilen 3 şey:
 1. Kahve fotoğraflarına alt metni eklendi
 2. Link metinleri açıklayıcı yapıldı
