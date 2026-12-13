@@ -12,6 +12,7 @@
 2. **Tipografi Ölçeği ve Görsel `alt` Açıklamaları:** Başlıklarda `Playfair Display`, gövde ve menüde `18px` boyutlu `Nunito` yazı tipini uyguladık; hakkımızda bölümündeki görsel (`foto.jpeg`) dahil sayfadaki görsellere açıklayıcı `alt` metinleri ekledik.
 3. **Klavye Odağı ve Erişilebilir Etiketler:** Bağlantı, buton ve form girişlerinde `:focus-visible` ile görünür odak çerçevesi sağladık; yönetici paneli (`<dialog>`) ve form alanlarında `<label>` eşleşmelerini koruyarak klavye ve ekran okuyucu kullanımını destekledik.
 ## Grid Garden
+son hali: https://xn--eminkukarac-9zb.com.tr/
 
 ![Grid Garden Tamamlandı](grid-garden-sevval.png)
 ![Grid Garden Tamamlandı - Naz](grid-garden-naz.png)
