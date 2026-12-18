@@ -32,3 +32,21 @@
 ![Figma Tasarımı](figma-sevval.png)
 
 **Kodlanan Bölüm:** Menü Kartları - Figma'daki kartlar kahve.html'de kodlandı.
+
+
+## Hafta 12 - Şevval'in Denetim Raporu - Masa Rezervasyonu
+
+| # | Bulunan Hata | Düzeltme |
+|---|---|---|
+| 1 | Label yoktu, sadece placeholder vardı | Her input'a label eklendi |
+| 2 | Telefon alanında type=text idi | type=tel ve pattern="[0-9]{11}" yapıldı |
+| 3 | Geçmiş tarih seçilebiliyordu | min="2026-12-18" eklendi |
+| 4 | Kişi sayısında min-max yoktu | min="1" max="8" eklendi |
+| 5 | Zorunlu alanlarda required yoktu | required eklendi |
+| 6 | Butonda type yoktu | type="submit" eklendi |
+| 7 | Inline style kullanılmış | CSS style etiketine taşındı |
+| 8 | Hata mesajı İngilizceydi | Türkçe yapıldı |
+| 9 | Autocomplete yoktu | autocomplete eklendi |
+| 10 | Renkler siteye uymuyordu | Sitenin kiremit rengi #A0522D kullanıldı |
+
+Kötü İstem Puanı: 10/100 - İyi İstem Puanı: 95/100
