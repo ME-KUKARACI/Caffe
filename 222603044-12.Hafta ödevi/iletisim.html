@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim | Uludağ Kahve Durağı</title>
+<style>
+  /* Renkleri sitenin kendi renklerine uydurmak için sadece bu bölümü değiştir */
+  :root {
+    --zemin: #eef0ec;
+    --yazi: #2b211c;
+    --soluk: #6a5d55;
+    --vurgu: #2f5d50;
+    --kenar: #cfd3cb;
+    --hata: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--zemin);
+    color: var(--yazi);
+    line-height: 1.5;
+  }
+  header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--kenar);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header strong { font-family: Georgia, serif; font-size: 1.1rem; }
+  nav a { margin-right: 16px; color: var(--yazi); text-decoration: none; }
+  nav a[aria-current="page"] { color: var(--vurgu); font-weight: 600; text-decoration: underline; }
+  main { max-width: 560px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-family: Georgia, serif; font-size: 2rem; margin: 0 0 8px; }
+  .alt { color: var(--soluk); margin: 0 0 28px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    padding: 12px;
+    border: 1px solid var(--kenar);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--yazi);
+  }
+  textarea { min-height: 140px; resize: vertical; }
+  input:focus, select:focus, textarea:focus, button:focus-visible {
+    outline: 3px solid var(--vurgu);
+    outline-offset: 2px;
+  }
+  .alan { margin-bottom: 20px; }
+  .hata { color: var(--hata); font-size: 0.9rem; margin-top: 6px; min-height: 1.2em; }
+  .gecersiz { border-color: var(--hata); }
+  button {
+    font: inherit;
+    font-weight: 600;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--vurgu);
+    color: #fff;
+    cursor: pointer;
+    width: 100%;
+  }
+  #sonuc {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid var(--vurgu);
+  }
+  .gizli { display: none; }
+  @media (min-width: 600px) {
+    button { width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <strong>Uludağ Kahve Durağı</strong>
+  <nav aria-label="Ana menü">
+    <a href="kahve_guncel.html">Ana sayfa</a>
+    <a href="iletisim.html" aria-current="page">İletişim</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Bize yazın</h1>
+  <p class="alt">Sorunuzu, önerinizi veya rezervasyon isteğinizi gönderin.</p>
+
+  <form id="iletisimFormu" novalidate>
+    <div class="alan">
+      <label for="ad">Adınız</label>
+      <input type="text" id="ad" name="ad" autocomplete="name" required>
+      <div class="hata" id="ad-hata"></div>
+    </div>
+
+    <div class="alan">
+      <label for="eposta">E-posta adresiniz</label>
+      <input type="email" id="eposta" name="eposta" autocomplete="email" required>
+      <div class="hata" id="eposta-hata"></div>
+    </div>
+
+    <div class="alan">
+      <label for="konu">Konu</label>
+      <select id="konu" name="konu" required>
+        <option value="">Seçiniz</option>
+        <option>Soru</option>
+        <option>Öneri</option>
+        <option>Rezervasyon</option>
+        <option>Şikayet</option>
+      </select>
+      <div class="hata" id="konu-hata"></div>
+    </div>
+
+    <div class="alan">
+      <label for="mesaj">Mesajınız</label>
+      <textarea id="mesaj" name="mesaj" maxlength="1000" required></textarea>
+      <div class="hata" id="mesaj-hata"></div>
+    </div>
+
+    <button type="submit">Mesajı gönder</button>
+  </form>
+
+  <div id="sonuc" class="gizli" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+  const form = document.getElementById("iletisimFormu");
+  const sonuc = document.getElementById("sonuc");
+
+  function hataYaz(id, metin) {
+    document.getElementById(id + "-hata").textContent = metin;
+    document.getElementById(id).classList.toggle("gecersiz", metin !== "");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const ad = form.ad.value.trim();
+    const eposta = form.eposta.value.trim();
+    const konu = form.konu.value;
+    const mesaj = form.mesaj.value.trim();
+    let gecerli = true;
+
+    if (ad.length < 2) { hataYaz("ad", "Lütfen adınızı yazın."); gecerli = false; }
+    else hataYaz("ad", "");
+
+    const epostaKurali = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!epostaKurali.test(eposta)) { hataYaz("eposta", "Geçerli bir e-posta adresi yazın."); gecerli = false; }
+    else hataYaz("eposta", "");
+
+    if (konu === "") { hataYaz("konu", "Bir konu seçin."); gecerli = false; }
+    else hataYaz("konu", "");
+
+    if (mesaj.length < 10) { hataYaz("mesaj", "Mesajınız en az 10 karakter olmalı."); gecerli = false; }
+    else hataYaz("mesaj", "");
+
+    if (!gecerli) return;
+
+    // Not: Burada sunucuya gönderme yok. Gerçek gönderim için PHP dosyası gerekir.
+    sonuc.textContent = "Teşekkürler " + ad + ", mesajınız alındı.";
+    sonuc.classList.remove("gizli");
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
