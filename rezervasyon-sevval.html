@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uludağ Kahve Durağı - Masa Rezervasyonu</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f8f3ee; margin: 0; padding: 20px; }
+.kutu { background: white; max-width: 500px; margin: 0 auto; padding: 25px; border-radius: 15px; }
+h1 { color: #1a2a4a; text-align: center; }
+p { text-align: center; color: #666; }
+label { display: block; margin-top: 12px; margin-bottom: 5px; font-weight: bold; }
+input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+small { color: #888; }
+button { background: #A0522D; color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; margin-top: 15px; font-size: 16px; cursor: pointer; }
+a { display: block; text-align: center; margin-top: 15px; color: #A0522D; }
+</style>
+</head>
+<body>
+<div class="kutu">
+<h1>☕ Masa Rezervasyonu</h1>
+<p>Uludağ Kahve Durağı - Yerini önceden ayırt, kahven hazır olsun.</p>
+<form action="#" method="post">
+<label for="adsoyad">Ad Soyad *</label>
+<input type="text" id="adsoyad" name="adsoyad" autocomplete="name" required placeholder="Adını Soyadını yaz">
+
+<label for="telefon">Telefon *</label>
+<input type="tel" id="telefon" name="telefon" autocomplete="tel" pattern="[0-9]{11}" required placeholder="05XXXXXXXXX">
+<small>11 haneli, boşluksuz yazın.</small>
+
+<label for="tarih">Tarih *</label>
+<input type="date" id="tarih" name="tarih" min="2026-12-18" required>
+
+<label for="saat">Saat *</label>
+<input type="time" id="saat" name="saat" min="08:00" max="23:00" required>
+
+<label for="kisi">Kişi Sayısı *</label>
+<input type="number" id="kisi" name="kisi" min="1" max="8" required placeholder="1-8">
+
+<label for="not">Not (İsteğe Bağlı)</label>
+<textarea id="not" name="not" rows="3" placeholder="Örn: Pencere kenarı olsun"></textarea>
+
+<button type="submit">Rezervasyon Oluştur</button>
+</form>
+<a href="https://me-kukaraci.github.io/Caffe/">← Ana Siteye Dön</a>
+</div>
+</body>
+</html>
